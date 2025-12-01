@@ -1,0 +1,17 @@
+# Arquivo de deploy gerado automaticamente pelo make-deploy da BatchHelper
+# Parâmetros:
+# Namespace: nd-starters 
+# Team: audinovacao 
+# BATCH_NAME: example-red-flag 
+# APP_NAME: example_red_flag 
+
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ext-secret.yaml
+  - sec-store.yaml
+  - ../base
+
+patchesStrategicMerge:
+  - env-vars-patch.yaml

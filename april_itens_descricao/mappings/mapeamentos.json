@@ -1,0 +1,24 @@
+{
+    "atributos_consolidacao":
+
+                {                    
+    
+                    "OBJETO_DE_CONTROLE": "ID_OPORTUNIDADE",
+                    "CHAVE": "id",
+                    "VALOR": "Não informado",
+                    "DT_REFERENCIA": "ANO_MES_REF",
+                    "NU_CPF": "CPF_CNPJ_SANCIONADA",
+                    "NU_CNPJ": "CPF_CNPJ_SANCIONADA",
+                    "COD_ORGAO": "ORGAO_SANCIONADOR",
+                    "IND_CONFIANCA_ALERTA": "confianca",
+                    "DESCRICAO_RESUMO": "descricao"
+                } ,               
+"atributos_parts":
+                { 
+#                    "Número do Benefício":"NU_NB",
+#                    "Nome do titular":"NM_TITULAR_BENEF_T",
+#                    "Data de início do benefício":"D2_DIB",
+#                    "Data do óbito":"DT_OBITO",
+#                    "Grau de similaridade com a Receita":"SIMILARIDADE_RECEITA"
+                }    
+}

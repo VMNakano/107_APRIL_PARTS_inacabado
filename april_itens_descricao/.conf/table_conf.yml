@@ -1,0 +1,37 @@
+#Modelo de arquivo de configuração de tabelas para a biblioteca batchhelper
+
+#Defina os parâmetros em 2 grandes grupos, "desenv" e "prod"
+
+#Para Oracle o parâmetro database dese ser deixado em branco
+
+desenv:
+     tab_controle:
+          database: BDU_SGI
+          schema: april
+          table: tb_controle
+
+     tab_resultado:
+          database: BDU_SGI
+          schema: april
+          table: tb_itens_descricao
+
+     arq_mapeamentos:     
+          database: BDU_SGI
+          schema: april
+          table: tb_mapeamento
+
+prod:
+     tab_controle:
+          database: BDA_APRIL
+          schema: dbo
+          table: tb_controle
+
+     tab_resultado:
+          database: BDA_APRIL
+          schema: dbo
+          table: tb_itens_descricao
+
+     tab_consolida:
+          database: bda_parts
+          schema: dbo
+          table: alertas_consolidados

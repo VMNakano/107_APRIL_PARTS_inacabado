@@ -1,0 +1,24 @@
+# k8s/base/kustomization.yaml
+
+# Arquivo de deploy gerado automaticamente pelo make-deploy da BatchHelper
+# Parâmetros:
+# Namespace: nd-starters 
+# Team: audinovacao 
+# BATCH_NAME: example-red-flag 
+# APP_NAME: example_red_flag 
+
+resources:
+    - https://git.tcu.gov.br/sti/kustomize-base.git//batch
+
+patchesStrategicMerge: []
+
+commonLabels:
+    app.kubernetes.io/name: example-red-flag  # altere aqui
+    app.kubernetes.io/tier: batch
+    app.kubernetes.io/managed-by: kubectl
+    app.kubernetes.io/builted-by: jenkins
+    app.kubernetes.io/part-of: example-red-flag  # altere aqui
+    team: audinovacao
+namePrefix: example-red-flag- # altere aqui
+namespace: nd-starters  #altere aqui
+ 

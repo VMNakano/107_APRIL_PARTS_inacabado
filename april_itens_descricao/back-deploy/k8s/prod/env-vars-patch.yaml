@@ -1,0 +1,28 @@
+kind: Job
+apiVersion: batch/v1
+metadata:
+  name: batch-job
+spec:
+  template:
+    spec:
+      tolerations:
+        - effect: NoSchedule
+          key: cex
+          operator: Equal
+          value: "true"
+      nodeSelector:
+        cex: "true"
+      containers:
+        - name: batch-job
+          env:
+            - name: ENV
+              value: prod
+            - name: JOB_NAME  # Cria a variável de ambiente com o JOB_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.annotations['job-name']
+
+          envFrom:
+            - secretRef:
+                name: example-red-flag-secret
+    

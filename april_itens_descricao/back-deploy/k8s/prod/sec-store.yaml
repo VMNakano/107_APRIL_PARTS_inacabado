@@ -1,0 +1,18 @@
+apiVersion: external-secrets.io/v1beta1
+kind: SecretStore
+metadata:
+  name: example-red-flag-secret-store
+  namespace: nd-starters
+spec:
+  provider:
+    vault:
+      auth:
+        kubernetes:
+          mountPath: kubernetes
+          role: example_red_flag # cuidado para definir aqui o mesmo nome usado na configuração do vault
+                                 # no caso foi usado example_red_flag e não example-red-flag (APP_NAME)
+          serviceAccountRef:
+            name: default
+      path: secret
+      server: http://vault.vault:8200
+      version: v2

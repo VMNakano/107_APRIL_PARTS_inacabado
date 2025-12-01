@@ -1,0 +1,81 @@
+#!/usr/bin/env groovy
+
+// Jenkinsfile 
+
+// Arquivo de deploy gerado automaticamente pelo make-deploy da BatchHelper
+// Parâmetros:
+// Namespace: nd-starters 
+// Team: audinovacao 
+// BATCH_NAME: example-red-flag 
+// APP_NAME: example_red_flag 
+
+
+@Library('cpic-util-pipeline-scripts@master') _
+pipeline {
+    agent {
+        kubernetes {
+            yaml libraryResource('podTemplates/stage-prometer.yaml')
+        }
+    }
+    // Altere aqui o nome de sua aplicação e o seu namespace 
+    environment {
+        BATCH_NAME = 'example-red-flag'  // Altere aqui (nome do batch)
+        NAMESPACE = 'nd-starters'    // Altere aqui (nd-starters, audinovacao, nd-contas, ...)
+        REGISTRY = 'registry.rancher.tcu.gov.br'
+        GIT_HASH = sh(script: 'git rev-parse --short HEAD', returnStdout: true).trim()
+        K8S_JOB_NAME = "${env.BATCH_NAME}-batch-job"
+        NOME_BASE_IMAGEM = "${REGISTRY}/batches/${BATCH_NAME}"
+        COMMITER_NAME = sh(
+                script: 'git show -s --pretty=%an',
+                returnStdout: true
+        ).trim()
+        COMMITER_EMAIL = sh(
+                script: 'git --no-pager show -s --format=\'%ae\'',
+                returnStdout: true
+        ).trim()
+    }
+
+    options {
+        buildDiscarder(logRotator(numToKeepStr: '5'))
+    }
+
+    stages {
+        stage('Criando imagem Docker') {
+            failFast true
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'docker-registry', usernameVariable: 'username', passwordVariable: 'password')]) {
+                    container('docker') {
+                        script {
+                            batch.buildBffImageAndPublishRegistryWithTag()
+                        }
+                    }
+                }
+            }
+        }
+        stage('Publicar aplicação em produção') {
+            steps {
+                withCredentials([file(credentialsId: 'k8s-producao', variable: 'FILE_K8S')]) {
+                    container('docker') {
+                        script {
+                            batch.createNamespace(FILE_K8S)
+                            sh "cd ${WORKSPACE}/k8s/prod && kustomize edit add annotation job-name:${JOB_NAME}"
+                            batch.createK8sWithImageEnv('prod', FILE_K8S)
+                            batch.checkStatus(FILE_K8S)
+                        }
+                    }
+                }
+            }
+        }
+    }
+    post {
+        unstable{
+            echo 'instavel'
+            mail body: "Build <a href=${BUILD_URL}>${BUILD_URL}</a> INSTAVEL no stage '${STAGE_NAME}' e no commit: ${GIT_HASH} de ${COMMITER_NAME} - ${COMMITER_EMAIL}", charset: 'UTF-8', mimeType: 'text/html', subject: "Build failed in Jenkins: ${env.JOB_NAME}", to: "${COMMITER_EMAIL}"
+        }
+        failure {
+            echo 'algo deu errado'
+            mail body: "Build <a href=${BUILD_URL}>${BUILD_URL}</a> FALHOU no stage '${STAGE_NAME}' e no commit: ${GIT_HASH} de ${COMMITER_NAME} - ${COMMITER_EMAIL}", charset: 'UTF-8', mimeType: 'text/html', subject: "Build failed in Jenkins: ${env.JOB_NAME}", to: "${COMMITER_EMAIL}"
+        }
+    }
+}
+

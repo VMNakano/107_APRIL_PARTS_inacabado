@@ -1,0 +1,17 @@
+# k8s/namespace.yaml
+
+# Namespaces existentes
+#    nd-starters
+#    audinovacao
+#    nd-estado
+#    nd-contas
+#    nd-desenvolvimento
+#    nd-infra
+#    nd-energia
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: nd-starters # altere aqui com o namespace do seu núcleo
+  labels:
+    team: audinovacao # altere aqui com o nome de sua equipe ou serviço

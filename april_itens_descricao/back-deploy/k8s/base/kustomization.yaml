@@ -1,0 +1,16 @@
+# k8s/base/kustomization.yaml
+resources:
+    - https://git.tcu.gov.br/sti/kustomize-base.git//batch
+
+patchesStrategicMerge: []
+
+commonLabels:
+    app.kubernetes.io/name: example-red-flag  # altere aqui
+    app.kubernetes.io/tier: batch
+    app.kubernetes.io/managed-by: kubectl
+    app.kubernetes.io/builted-by: jenkins
+    app.kubernetes.io/part-of: example-red-flag  # altere aqui
+    team: audinovacao
+namePrefix: example-red-flag- # altere aqui
+namespace: nd-starters  #altere aqui
+ 

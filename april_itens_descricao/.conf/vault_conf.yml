@@ -1,0 +1,11 @@
+SPRING:
+    APP_NAME: example_red_flag #
+
+VAULT:
+    VAULT_TOKEN_FILE: /var/run/secrets/kubernetes.io/serviceaccount/token
+    VAULT_URI: http://vault.vault:8200
+    VAULT_LOGIN_URI: http://vault.vault:8200/v1/auth/kubernetes/login
+
+
+
+

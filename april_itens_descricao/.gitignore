@@ -1,0 +1,32 @@
+#Ignore all files
+*
+
+#Unignore files with extensions
+!*.*
+#Unignore directories
+!*/
+
+
+# Reinclui os arquivos de configuração do ambiente de produção
+!Dockerfile
+!Jenkinsfile
+!DockerfileX
+!JenkinsfileX
+!Dockerfile-*
+!Jenkinsfile-*
+
+#Ignore specifics
+.venv/*
+*.xlsx
+
+#.conf/ necessário para colocação em produção
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.idea/
+obj/
+*.egg-info/
+build/
+
+
+*.ipynb
